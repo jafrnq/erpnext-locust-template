@@ -1,0 +1,45 @@
+{
+  "_howto": "Add captured read-only DocType requests (View List or Open Document) inside 'scenarios'.",
+  "_examples": [
+    {
+      "id": "D01",
+      "name": "Customer List",
+      "page_url": "https://erp.example.com/app/customer",
+      "action": "View List",
+      "filters": [],
+      "request": {
+        "method": "POST",
+        "path": "/api/method/frappe.desk.reportview.get",
+        "data": {
+          "doctype": "Customer",
+          "fields": ["`tabCustomer`.`name`"],
+          "filters": [],
+          "order_by": "`tabCustomer`.`modified` desc",
+          "start": 0,
+          "page_length": 20,
+          "view": "List",
+          "with_comment_count": 1
+        }
+      },
+      "status": "draft"
+    },
+    {
+      "id": "D02",
+      "name": "Customer Form",
+      "page_url": "https://erp.example.com/app/customer/CUST-00001",
+      "action": "Open Document",
+      "filters": {},
+      "request": {
+        "method": "GET",
+        "path": "/api/method/frappe.desk.form.load.getdoc",
+        "params": {
+          "doctype": "Customer",
+          "name": "CUST-00001"
+        }
+      },
+      "status": "draft"
+    }
+  ],
+  "group": "doctypes",
+  "scenarios": []
+}

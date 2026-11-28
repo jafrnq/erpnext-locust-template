@@ -1,0 +1,27 @@
+{
+  "_howto": "Add captured read-only ERPNext query report requests inside 'scenarios'.",
+  "_example": {
+    "id": "R01",
+    "name": "General Ledger",
+    "page_url": "https://erp.example.com/app/query-report/General%20Ledger",
+    "action": "Run Report",
+    "filters": {
+      "company": "Example Company"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/api/method/frappe.desk.query_report.run",
+      "data": {
+        "report_name": "General Ledger",
+        "filters": {
+          "company": "Example Company"
+        },
+        "ignore_prepared_report": false,
+        "are_default_filters": false
+      }
+    },
+    "status": "draft"
+  },
+  "group": "reports",
+  "scenarios": []
+}

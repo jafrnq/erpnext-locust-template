@@ -1,0 +1,26 @@
+{
+  "_note": "locustfile.py reads host, login_path, credentials_file, and wait_time_min_s/max_s. load_profile fields document your target CLI flags (-u, -r, -t).",
+  "project": "ERPNext-Project",
+  "environment": "staging",
+  "environment_label": "ERPNext Staging Environment",
+  "host": "https://erp.example.com",
+  "login_page_url": "https://erp.example.com/login",
+  "login_path": "/api/method/login",
+  "credentials_file": "config/credentials.csv",
+  "test_window": {
+    "approved": false,
+    "window": null,
+    "contact": null
+  },
+  "load_profile": {
+    "users": 1,
+    "spawn_rate": 1,
+    "duration": "30s",
+    "wait_time_min_s": 1,
+    "wait_time_max_s": 3
+  },
+  "thresholds": {
+    "p95_ms": 3000,
+    "max_error_rate_pct": 0
+  }
+}

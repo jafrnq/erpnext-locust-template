@@ -1,0 +1,8 @@
+results/
+config/credentials.csv
+credentials.csv
+*.local.csv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
