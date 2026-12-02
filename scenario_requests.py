@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -81,6 +82,13 @@ def load_scenarios(base_dir: Path = BASE_DIR) -> list[dict[str, Any]]:
             scenarios.append(normalized)
 
     return scenarios
+
+
+def scenario_class_name(scenario: dict[str, Any]) -> str:
+    """Return the deterministic Locust HttpUser class name for a scenario."""
+    raw = f"ErpNext_{scenario['id']}_{scenario['name']}"
+    cleaned = re.sub(r"[^0-9A-Za-z_]+", "_", raw).strip("_")
+    return re.sub(r"_+", "_", cleaned)
 
 
 def serialize_frappe_value(value: Any) -> Any:

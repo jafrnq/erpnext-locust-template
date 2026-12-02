@@ -2,28 +2,22 @@
 
 from __future__ import annotations
 
-import re
-
 from locust import HttpUser, User, between, constant, task
 
-from credentials import CredentialPool
+from credentials import CredentialPool, load_api_token
 from scenario_requests import (
     BASE_DIR,
     execute_scenario,
     load_scenarios,
     load_suite_config,
     login_frappe,
+    scenario_class_name,
 )
 
 SUITE = load_suite_config(BASE_DIR)
 SCENARIOS = load_scenarios(BASE_DIR)
 CREDENTIAL_POOL = CredentialPool(BASE_DIR / SUITE["credentials_file"])
-
-
-def _class_name_for(scenario: dict) -> str:
-    raw = f"ErpNext_{scenario['id']}_{scenario['name']}"
-    cleaned = re.sub(r"[^0-9A-Za-z_]+", "_", raw).strip("_")
-    return re.sub(r"_+", "_", cleaned)
+_class_name_for = scenario_class_name
 
 
 def _make_scenario_user(scenario: dict) -> type[HttpUser]:
@@ -38,6 +32,10 @@ def _make_scenario_user(scenario: dict) -> type[HttpUser]:
         _scenario = scenario
 
         def on_start(self) -> None:
+            token = load_api_token(BASE_DIR / ".env")
+            if token:
+                self.client.headers["Authorization"] = f"token {token}"
+                return
             email, password = CREDENTIAL_POOL.acquire()
             login_frappe(self.client, login_path, email, password)
 
